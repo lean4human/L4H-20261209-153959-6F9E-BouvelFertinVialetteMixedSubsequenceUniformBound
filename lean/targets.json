@@ -24,6 +24,30 @@
           "value": "本题考察在规避 321 且存在递增根的排列中，有没有一种分解方式，使跨越两个递增部分的根子序列数量始终受同一个常数限制。"
         }
       },
+      "review": {
+        "boundary_cases": "The source convention permits an empty side, as occurs for the remainder of the left-to-right maxima of an increasing permutation. When m is one each root part is a singleton, and when k is one feasibility forces the whole permutation to be increasing.",
+        "correspondence": {
+          "conclusion": "One natural number bounds the count of mixed root fibers in a suitable pair of partitions for every feasible input.",
+          "correspondence": "Each feasible input has a finite nonempty set of partition pairs, so its minimum count is attained. The upper-bound property of the supremum identifies bounds on these minima with bounds on the supremum for every positive common length.",
+          "definitions": "The permutation is a bijection of an ordered finite set. Root labels give increasing equal-size fibers, side labels give two increasing fibers, and a mixed root fiber contains entries with distinct side labels.",
+          "hypotheses": "The common length and the number of root parts are positive, the permutation has their product as its length, and it avoids 321 and admits an increasing root with that number of parts.",
+          "reviewer": "site-review-sYvNs8cQkAVZNeAv65B6oTF41gH-qnrHXS3J0oesehk",
+          "scope": "The registered proposition is the affirmative answer to the p. 27 structural question. The p. 35 complexity question for recognition and the p. 32 and p. 33 divisor questions have their own statements.",
+          "source_statement": "The final question after Example 3.16 on p. 27 asks whether the supremum of the jointly minimized mixed count is bounded by an absolute constant."
+        },
+        "dependencies": "The source definitions occur on pp. 2–3 and 24. The construction of two increasing sides on p. 24 gives a nonempty domain for the finite minimum. Lemma 3.12 bounds that minimum for fixed m.",
+        "domains": "The source uses positive lengths, positive divisors and one-based positions. The target uses order-equivalent zero-based Fin indices, positive natural m and k, and k * m positions.",
+        "evidence": {
+          "audit_sha256": "0b5bcd9490ac186095d8072560d1a90fb572793db6fc11b94255355d74448272",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58dd3657b6c44759a7956fe47bc7e37622ab243b12baf3d1f088acbfced147e9"
+        },
+        "nonvacuity": "For every positive m and k the identity permutation admits a root formed from successive blocks of size m. The left-to-right maxima and their complement produce a side partition for every 321-avoiding input.",
+        "preparer": "site-publication-a6132435e30f1f923d5a91760e15b9bde80772ea",
+        "reviewer": "site-review-sYvNs8cQkAVZNeAv65B6oTF41gH-qnrHXS3J0oesehk",
+        "source_sha256": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9",
+        "target_digest": "a8b49e12dbde8444f86dac37f3f348e6549a23c65923118aa823c4c6125727ef"
+      },
       "source": {
         "authors": [
           "Mathilde Bouvel",
@@ -36,7 +60,7 @@
         "revision": "a6132435e30f1f923d5a91760e15b9bde80772ea",
         "sha256": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8b49e12dbde8444f86dac37f3f348e6549a23c65923118aa823c4c6125727ef"
     }
   }
