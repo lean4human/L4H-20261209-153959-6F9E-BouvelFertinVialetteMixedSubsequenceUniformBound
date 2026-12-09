@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153959-6F9E-BouvelFertinVialetteMixedSubsequenceUniformBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer $m$. Consider 321-avoiding permutations $\\pi$ of length $km$ with positive $k$ that admit an increasing $k$-root, a partition of the positions into $k$ increasing subsequences of length $m$. A root subsequence is mixed relative to a bipartition of the positions into two increasing subsequences if it meets both sides. Let $t_m(\\pi)$ be the minimum number of mixed subsequences over all increasing $k$-roots and all such bipartitions. Let $\\mu(m)$ be the supremum of $t_m(\\pi)$ over these permutations, with $k$ allowed to vary.\n\nDoes there exist a nonnegative integer $C$ such that $\\mu(m)\\le C$ for every $m\\ge 1$?",
+          "title": "Bouvel–Fertin–Vialette’s uniform bound question for mixed subsequences",
+          "value": "The question asks whether every feasible 321-avoiding instance can be decomposed with only a bounded number of root subsequences crossing the two increasing sides, uniformly over the common subsequence length."
+        },
+        "zh": {
+          "statement": "固定正整数 $m$，考虑长度为 $km$、规避 321 且存在递增 $k$ 根的排列 $\\pi$，其中 $k$ 为正整数。递增 $k$ 根是将排列的位置划分成 $k$ 个长度均为 $m$ 的递增子序列。把所有位置二分为两个递增子序列后，若根划分中的某个子序列在二分的两侧均含有位置，则称它为混合子序列。令 $t_m(\\pi)$ 为在所有递增 $k$ 根和所有这种二分上，混合子序列数的最小值。令 $\\mu(m)$ 为 $t_m(\\pi)$ 在上述排列上的上确界，其中 $k$ 可以变化。\n\n是否存在非负整数 $C$，使得对所有 $m\\ge 1$ 都有 $\\mu(m)\\le C$？",
+          "title": "Bouvel–Fertin–Vialette 的混合子序列一致上界问题",
+          "value": "本题考察在规避 321 且存在递增根的排列中，有没有一种分解方式，使跨越两个递增部分的根子序列数量始终受同一个常数限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathilde Bouvel",
+          "Guillaume Fertin",
+          "Stéphane Vialette"
+        ],
+        "locator": "§3.3.3, printed and PDF p. 27, the question defining μ(m) immediately after Example 3.16.",
+        "path": "README.md",
+        "prior_credit": "Bouvel, Fertin, and Vialette prove in Lemma 3.12 that for any fixed bipartition of a bipartite graph with a proper coloring into $k$ classes of size $m$, there is such a coloring with at most $\\min\\{k,m-1\\}$ mixed classes. This gives $\\mu(m)\\le m-1$. Their Example 3.16 gives $\\mu(5)\\ge 3$ even when both the root and the bipartition are allowed to vary.",
+        "revision": "a6132435e30f1f923d5a91760e15b9bde80772ea",
+        "sha256": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9"
+      },
+      "state": "preparing",
+      "target_digest": "a8b49e12dbde8444f86dac37f3f348e6549a23c65923118aa823c4c6125727ef"
+    }
+  }
 }
