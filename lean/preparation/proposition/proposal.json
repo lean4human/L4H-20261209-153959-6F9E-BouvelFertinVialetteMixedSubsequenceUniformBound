@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $m$. Consider 321-avoiding permutations $\\pi$ of length $km$ with positive $k$ that admit an increasing $k$-root",
+      "id": "feasible-instance",
+      "lean_fragment": "  ∃ C : ℕ, ∀ m k : ℕ, 0 < m → 0 < k →\n    ∀ π : Equiv.Perm (Fin (k * m)),\n      bfvAvoids321 π →\n      (∃ root : Fin (k * m) → Fin k, bfvIncreasingRootPartition m π root) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids 321 if no three positions in increasing order have strictly decreasing values.",
+      "id": "avoidance",
+      "lean_fragment": "def bfvAvoids321 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ i j l : Fin n, i < j ∧ j < l ∧ π l < π j ∧ π j < π i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a partition of the positions into $k$ increasing subsequences of length $m$.",
+      "id": "root-partition",
+      "lean_fragment": "def bfvIncreasingRootPartition {n k : ℕ} (m : ℕ) (π : Equiv.Perm (Fin n))\n    (root : Fin n → Fin k) : Prop :=\n  bfvIncreasingFibers π root ∧\n    ∀ c : Fin k, (Finset.univ.filter (fun i : Fin n => root i = c)).card = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two sides of a bipartition are disjoint and cover all positions. Either side may be empty.",
+      "id": "increasing-bipartition",
+      "lean_fragment": "      ∃ (sides : Fin (k * m) → Bool) (root : Fin (k * m) → Fin k),\n        bfvIncreasingFibers π sides ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A root subsequence is mixed relative to a bipartition of the positions into two increasing subsequences if it meets both sides.",
+      "id": "mixed-count",
+      "lean_fragment": "noncomputable def bfvMixedCount {n k : ℕ} (sides : Fin n → Bool)\n    (root : Fin n → Fin k) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun c : Fin k =>\n    ∃ i j : Fin n, root i = c ∧ root j = c ∧ sides i ≠ sides j).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $t_m(\\pi)$ be the minimum number of mixed subsequences over all increasing $k$-roots and all such bipartitions. Let $\\mu(m)$ be the supremum of $t_m(\\pi)$ over these permutations, with $k$ allowed to vary.",
+      "id": "extrema",
+      "lean_fragment": "  ∃ C : ℕ, ∀ m k : ℕ, 0 < m → 0 < k →\n    ∀ π : Equiv.Perm (Fin (k * m)),\n      bfvAvoids321 π →\n      (∃ root : Fin (k * m) → Fin k, bfvIncreasingRootPartition m π root) →\n      ∃ (sides : Fin (k * m) → Bool) (root : Fin (k * m) → Fin k),\n        bfvIncreasingFibers π sides ∧\n          bfvIncreasingRootPartition m π root ∧\n          bfvMixedCount sides root ≤ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a nonnegative integer $C$ such that $\\mu(m)\\le C$ for every $m\\ge 1$?",
+      "id": "uniform-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℕ, ∀ m k : ℕ, 0 < m → 0 < k →\n    ∀ π : Equiv.Perm (Fin (k * m)),\n      bfvAvoids321 π →\n      (∃ root : Fin (k * m) → Fin k, bfvIncreasingRootPartition m π root) →\n      ∃ (sides : Fin (k * m) → Bool) (root : Fin (k * m) → Fin k),\n        bfvIncreasingFibers π sides ∧\n          bfvIncreasingRootPartition m π root ∧\n          bfvMixedCount sides root ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6132435e30f1f923d5a91760e15b9bde80772ea",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the structural question as the existence of a single $C$ bounding the mixed count of a jointly chosen increasing root partition and increasing bipartition for every feasible instance.",
+      "credit": "Mathilde Bouvel, Guillaume Fertin, and Stéphane Vialette ask the question in arXiv:2612.05879v1, §3.3.3, p. 27, immediately after Example 3.16. Their Lemma 3.12 gives $\\mu(m)\\le m-1$, and their Example 3.16 gives $\\mu(5)\\ge 3$.",
+      "motivation": "The authors’ recognition algorithm for 321-avoiding permutations tracks the root subsequences crossing the two increasing sides. Example 3.15 shows why the selected bipartition can affect the count.",
+      "statement": "Fix a positive integer $m$. Consider 321-avoiding permutations $\\pi$ of length $km$ with positive $k$ that admit an increasing $k$-root, a partition of the positions into $k$ increasing subsequences of length $m$. A root subsequence is mixed relative to a bipartition of the positions into two increasing subsequences if it meets both sides. Let $t_m(\\pi)$ be the minimum number of mixed subsequences over all increasing $k$-roots and all such bipartitions. Let $\\mu(m)$ be the supremum of $t_m(\\pi)$ over these permutations, with $k$ allowed to vary.\n\nDoes there exist a nonnegative integer $C$ such that $\\mu(m)\\le C$ for every $m\\ge 1$?",
+      "title": "Bouvel–Fertin–Vialette’s uniform bound question for mixed subsequences"
+    },
+    "zh": {
+      "contribution": "冻结命题把原问写成一个统一常数 $C$ 的存在性。对于每个可行实例，可共同选取递增根划分与递增二分，使混合子序列数至多为 $C$。",
+      "credit": "Mathilde Bouvel、Guillaume Fertin 与 Stéphane Vialette 在 arXiv:2612.05879v1 第 3.3.3 节第 27 页例 3.16 后提出此问。其引理 3.12 给出 $\\mu(m)\\le m-1$，其例 3.16 给出 $\\mu(5)\\ge 3$。",
+      "motivation": "作者识别规避 321 排列的递增根时，需要追踪跨越两个递增部分的根子序列。例 3.15 表明，改变二分可以改变混合子序列数。",
+      "statement": "固定正整数 $m$，考虑长度为 $km$、规避 321 且存在递增 $k$ 根的排列 $\\pi$，其中 $k$ 为正整数。递增 $k$ 根是将排列的位置划分成 $k$ 个长度均为 $m$ 的递增子序列。把所有位置二分为两个递增子序列后，若根划分中的某个子序列在二分的两侧均含有位置，则称它为混合子序列。令 $t_m(\\pi)$ 为在所有递增 $k$ 根和所有这种二分上，混合子序列数的最小值。令 $\\mu(m)$ 为 $t_m(\\pi)$ 在上述排列上的上确界，其中 $k$ 可以变化。\n\n是否存在非负整数 $C$，使得对所有 $m\\ge 1$ 都有 $\\mu(m)\\le C$？",
+      "title": "Bouvel–Fertin–Vialette 的混合子序列一致上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153959-6F9E-BouvelFertinVialetteMixedSubsequenceUniformBound",
+  "review_scope": {
+    "boundary_cases": "The source convention permits an empty side, as occurs for the remainder of the left-to-right maxima of an increasing permutation. When m is one each root part is a singleton, and when k is one feasibility forces the whole permutation to be increasing.",
+    "correspondence": {
+      "conclusion": "One natural number bounds the count of mixed root fibers in a suitable pair of partitions for every feasible input.",
+      "correspondence": "Each feasible input has a finite nonempty set of partition pairs, so its minimum count is attained. The upper-bound property of the supremum identifies bounds on these minima with bounds on the supremum for every positive common length.",
+      "definitions": "The permutation is a bijection of an ordered finite set. Root labels give increasing equal-size fibers, side labels give two increasing fibers, and a mixed root fiber contains entries with distinct side labels.",
+      "hypotheses": "The common length and the number of root parts are positive, the permutation has their product as its length, and it avoids 321 and admits an increasing root with that number of parts.",
+      "reviewer": "site-review-sYvNs8cQkAVZNeAv65B6oTF41gH-qnrHXS3J0oesehk",
+      "scope": "The registered proposition is the affirmative answer to the p. 27 structural question. The p. 35 complexity question for recognition and the p. 32 and p. 33 divisor questions have their own statements.",
+      "source_statement": "The final question after Example 3.16 on p. 27 asks whether the supremum of the jointly minimized mixed count is bounded by an absolute constant."
+    },
+    "dependencies": "The source definitions occur on pp. 2–3 and 24. The construction of two increasing sides on p. 24 gives a nonempty domain for the finite minimum. Lemma 3.12 bounds that minimum for fixed m.",
+    "domains": "The source uses positive lengths, positive divisors and one-based positions. The target uses order-equivalent zero-based Fin indices, positive natural m and k, and k * m positions.",
+    "nonvacuity": "For every positive m and k the identity permutation admits a root formed from successive blocks of size m. The left-to-right maxima and their complement produce a side partition for every 321-avoiding input.",
+    "preparer": "site-publication-a6132435e30f1f923d5a91760e15b9bde80772ea",
+    "reviewer": "site-review-sYvNs8cQkAVZNeAv65B6oTF41gH-qnrHXS3J0oesehk",
+    "source_sha256": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9",
+    "target_digest": "a8b49e12dbde8444f86dac37f3f348e6549a23c65923118aa823c4c6125727ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "locator": "§3.3.3, printed and PDF p. 27, the question defining μ(m) immediately after Example 3.16.",
+    "path": "README.md",
+    "prior_credit": "Bouvel, Fertin, and Vialette prove in Lemma 3.12 that for any fixed bipartition of a bipartite graph with a proper coloring into $k$ classes of size $m$, there is such a coloring with at most $\\min\\{k,m-1\\}$ mixed classes. This gives $\\mu(m)\\le m-1$. Their Example 3.16 gives $\\mu(5)\\ge 3$ even when both the root and the bipartition are allowed to vary.",
+    "revision": "a6132435e30f1f923d5a91760e15b9bde80772ea",
+    "sha256": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9"
+  },
+  "source_digest": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9",
+  "sources": {
+    "README.md": {
+      "sha256": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- No three positions in increasing order have strictly decreasing values. -/\ndef bfvAvoids321 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ¬ ∃ i j l : Fin n, i < j ∧ j < l ∧ π l < π j ∧ π j < π i\n\n/-- Each fiber of the label function is increasing in position order. -/\ndef bfvIncreasingFibers {n : ℕ} {α : Type} (π : Equiv.Perm (Fin n))\n    (f : Fin n → α) : Prop :=\n  ∀ i j : Fin n, i < j → f i = f j → π i < π j\n\n/-- The root labels partition the positions into increasing fibers of size m. -/\ndef bfvIncreasingRootPartition {n k : ℕ} (m : ℕ) (π : Equiv.Perm (Fin n))\n    (root : Fin n → Fin k) : Prop :=\n  bfvIncreasingFibers π root ∧\n    ∀ c : Fin k, (Finset.univ.filter (fun i : Fin n => root i = c)).card = m\n\n/-- Count the root fibers that meet both sides of the bipartition. -/\nnoncomputable def bfvMixedCount {n k : ℕ} (sides : Fin n → Bool)\n    (root : Fin n → Fin k) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun c : Fin k =>\n    ∃ i j : Fin n, root i = c ∧ root j = c ∧ sides i ≠ sides j).card\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℕ, ∀ m k : ℕ, 0 < m → 0 < k →\n    ∀ π : Equiv.Perm (Fin (k * m)),\n      bfvAvoids321 π →\n      (∃ root : Fin (k * m) → Fin k, bfvIncreasingRootPartition m π root) →\n      ∃ (sides : Fin (k * m) → Bool) (root : Fin (k * m) → Fin k),\n        bfvIncreasingFibers π sides ∧\n          bfvIncreasingRootPartition m π root ∧\n          bfvMixedCount sides root ≤ C\n",
+    "state": "preparing",
+    "target_digest": "a8b49e12dbde8444f86dac37f3f348e6549a23c65923118aa823c4c6125727ef"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guards exclude zero lengths and zero part counts, and retain the source’s positive cases m = 1 and k = 1.",
+      "clause": "feasible-instance",
+      "conclusion": "Each feasible instance receives a new existential choice of a bipartition and an increasing root with the same k and m.",
+      "definitions": "Equiv.Perm (Fin (k * m)) models the paper’s permutations by shifting each position and value down by one.",
+      "dependencies": "The domain and increasing-root feasibility are defined in §1.2, and the positive common length and avoidance restriction are explicit on p. 27.",
+      "hypotheses": "The arrows impose 321-avoidance and the existence of a root with the stated part count and common length.",
+      "nonvacuity": "For arbitrary positive m and k, successive blocks of m positions in the identity permutation give an increasing root.",
+      "quantifiers": "After the outer bound is chosen, the candidate ranges over all positive common lengths m, all positive part counts k and all permutations of length k * m.",
+      "scope_and_credit": "The input domain matches the structural question credited to Bouvel, Fertin, and Vialette in §3.3.3, p. 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the permutation has fewer than three positions no increasing triple of positions can occur.",
+      "clause": "avoidance",
+      "conclusion": "The negated triple condition is precisely membership in the paper’s 321-avoiding class.",
+      "definitions": "The inequalities π l < π j and π j < π i express the paper’s strictly decreasing triple from left to right.",
+      "dependencies": "Page 3 states the decreasing-subsequence criterion, which the p. 27 question uses through Av(321).",
+      "hypotheses": "The predicate is evaluated on a permutation of a finite linear order, so equal values at distinct positions are excluded by bijectivity.",
+      "nonvacuity": "The identity permutation satisfies the predicate at every positive length, and the nonidentity permutation 21 satisfies it at length two.",
+      "quantifiers": "The negated existence ranges over all triples of positions, with the two strict position comparisons ordering each candidate triple.",
+      "scope_and_credit": "This is the standard pattern-avoidance condition as recalled by the authors in §1.2, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 1 strict increase within each singleton is automatic. When k = 1 it requires the entire permutation to increase.",
+      "clause": "root-partition",
+      "conclusion": "A valid labeling determines the partition from the paper, and any such partition can be labeled by Fin k to obtain a witness.",
+      "definitions": "A total function from positions to Fin k assigns each position one label, and its fibers are the corresponding root parts.",
+      "dependencies": "The function uses bfvIncreasingFibers and finite cardinalities. Its meaning follows from the increasing k-root definition on p. 2.",
+      "hypotheses": "The use sites specify k * m positions and positive m, which makes each of the k fibers nonempty.",
+      "nonvacuity": "For the identity permutation the consecutive blocks of size m supply all k fibers, so the feasible domain is populated.",
+      "quantifiers": "For each root label c the filtered cardinality is m. Every ordered pair of positions with the same label is subject to strict increase.",
+      "scope_and_credit": "The authors’ p. 2 notion concerns decomposition by positions into increasing parts of equal size. Relabeling the parts has no effect on existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A side may be empty, as the authors’ split on p. 24 illustrates when every entry is a left-to-right maximum.",
+      "clause": "increasing-bipartition",
+      "conclusion": "The Bool labels represent every allowed pair of increasing sides, including an exchange of the two side names.",
+      "definitions": "The two Boolean fibers are disjoint, cover the positions, and are increasing by bfvIncreasingFibers.",
+      "dependencies": "The paper constructs this bipartition on p. 24 and explicitly varies it in Example 3.15 and the definition on p. 27.",
+      "hypotheses": "The 321-avoidance hypothesis guarantees an available increasing bipartition using the left-to-right maxima and the remaining positions.",
+      "nonvacuity": "The maxima are increasing. An inversion among the remaining entries would join an earlier larger entry to form a forbidden triple.",
+      "quantifiers": "The side function is existentially chosen for the input and the increasing condition applies to each pair of positions carrying the same Boolean value.",
+      "scope_and_credit": "This is the varying bipartition in the authors’ structural question. The earlier fixed-side algorithm has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton fiber cannot meet both sides, and an empty side makes every root fiber pure.",
+      "clause": "mixed-count",
+      "conclusion": "The natural cardinality is the number of mixed root subsequences, invariant under renaming root labels or swapping sides.",
+      "definitions": "Distinct Boolean side labels mean that the root fiber meets both sides. The filter cardinality counts the entire fiber once.",
+      "dependencies": "The count uses finite filtering with classical decidability. The criterion is the mixed-subsequence definition of §3.3.3, p. 24.",
+      "hypotheses": "The target supplies an increasing root partition and a valid increasing bipartition when it invokes the bound on this count.",
+      "nonvacuity": "Example 3.16 gives a feasible case in which all three root fibers are mixed for the unique pair up to the stated relabelings.",
+      "quantifiers": "For each root label the filter asks whether there exist two positions in its fiber whose side labels are different.",
+      "scope_and_credit": "The counted objects are the root subsequences in the authors’ model, with presence on the two sides tested for each subsequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The joint minimum is attained even if the class of permutations ranges over arbitrarily large lengths. Lemma 3.12 gives a finite upper bound for each fixed m.",
+      "clause": "extrema",
+      "conclusion": "The minimum is at most C exactly when some pair has count at most C. The supremum is at most C exactly when all those minima are at most C.",
+      "definitions": "The p. 27 minimum is taken over pairs of a root and a bipartition. The supremum ranges over the resulting numbers for all feasible instances of the given m.",
+      "dependencies": "The equivalence uses finite attainment locally and the characterization of an upper bound of a supremum globally.",
+      "hypotheses": "Root feasibility and the available increasing bipartition give a nonempty finite set of pairs. The identity gives a feasible permutation for every positive m.",
+      "nonvacuity": "The joint choice matters in Example 3.15, where the same root has two mixed subsequences for one side partition and zero for another.",
+      "quantifiers": "For each feasible instance both witnesses are chosen existentially, after all inputs. The part count k varies universally for each positive m.",
+      "scope_and_credit": "The extremization is the one stated after Example 3.16 on p. 27. The algorithm using a fixed bipartition is a separate application.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is permitted to be zero by its type. Example 3.16 forces any successful uniform bound to be at least three.",
+      "clause": "uniform-bound",
+      "conclusion": "The target fixes the boundedness direction. Its negation asserts that every proposed C is exceeded by all valid partition pairs for some feasible input.",
+      "definitions": "Natural C expresses an absolute nonnegative integer bound for an integer-valued count. Any real absolute upper bound can be rounded up to such an integer.",
+      "dependencies": "The target imports Mathlib for elementary finite types and cardinalities. The paper’s fixed-m upper bound and one-instance lower bound are partial context.",
+      "hypotheses": "The only instance restrictions are positive m and k, the prescribed permutation length, 321-avoidance and increasing-root feasibility.",
+      "nonvacuity": "The domain has identity instances at every positive length, and Example 3.16 supplies a nonzero lower-bound witness.",
+      "quantifiers": "The bound C is existentially quantified before every choice of m, k and π, so it is independent of all three.",
+      "scope_and_credit": "The question belongs to Bouvel, Fertin, and Vialette in arXiv:2612.05879v1 on p. 27. The result on the original yes-or-no question remains open in that source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58dd3657b6c44759a7956fe47bc7e37622ab243b12baf3d1f088acbfced147e9",
+  "repository": "lean4human/L4H-20261209-153959-6F9E-BouvelFertinVialetteMixedSubsequenceUniformBound",
+  "reviewer_operation": "site-review-sYvNs8cQkAVZNeAv65B6oTF41gH-qnrHXS3J0oesehk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition encodes the entire structural question after Example 3.16. It retains the positive product-length parameters, 321-avoidance and increasing-root feasibility, and makes the root and side partition simultaneous existential choices beneath one uniform bound. It realizes the two extremal operations by finite attainment per input and the universal upper-bound criterion over all feasible permutations. The explicit source estimates and the recognition-complexity discussion are background for the question.",
+  "source_digest": "81127e3ac97865ea121b51c6d4f67e4df4b3077c9be9f65be739b66272d4f7d9",
+  "target_id": "proposition"
+}
